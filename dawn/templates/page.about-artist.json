@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "artist_profile": {
+      "type": "steven-artist-profile",
+      "settings": {
+        "artist_image": "",
+        "artist_name": "Steven",
+        "artist_title": "基督教艺术家",
+        "artist_bio": "Steven是一位致力于将基督教信仰融入艺术创作的画家。他的作品深受圣经故事和基督教神学的启发，通过色彩和构图传达神的爱与真理。每一幅画作都是他与神对话的结果，邀请观者进入更深的属灵体验。",
+        "show_social_links": true,
+        "color_scheme": "background-1"
+      }
+    },
+    "artistic_journey": {
+      "type": "multicolumn",
+      "blocks": {
+        "journey_1": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "信仰的起点",
+            "text": "<p>Steven的艺术之旅始于对神话语的深度默想。每一次读经都为他的创作注入新的灵感，圣经成为他取之不尽的创作源泉。</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "journey_2": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "技艺的磨练",
+            "text": "<p>在多年的学习和实践中，Steven掌握了多种绘画技法，从传统油画到现代混合媒介，每一种技法都被他用来更好地表达属灵的真理。</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "journey_3": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "使命的传承",
+            "text": "<p>Steven希望通过他的艺术作品，让更多人认识神的美好，感受基督教信仰的力量，并在美的体验中更靠近神。</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "journey_1",
+        "journey_2", 
+        "journey_3"
+      ],
+      "settings": {
+        "title": "艺术历程",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "background-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "artist_statement": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "艺术家自述",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>艺术是神赐给我的恩赐，也是我服侍神的方式。当我拿起画笔时，我不只是在创作一幅画，而是在与神对话，在画布上记录祂的美好和真理。</p><p>每一幅作品都始于祷告，在圣灵的引导下，我让色彩和线条成为传达神话语的媒介。我希望观者在欣赏我的作品时，不仅能感受到视觉上的美感，更能在心灵深处触碰到神的爱。</p><p>这不仅仅是艺术，这是福音的传播，是爱的分享，是神荣耀的彰显。愿我的每一幅作品都能成为神手中的器皿，将祂的光明带给这个世界。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "left",
+        "color_scheme": "accent-1",
+        "full_width": false,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "featured_works": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "代表作品",
+        "heading_size": "h2",
+        "description": "<p>这些作品展现了Steven艺术风格的演变和信仰表达的深度</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "stevens-masterpieces",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "artist_profile",
+    "artistic_journey",
+    "artist_statement",
+    "featured_works"
+  ]
+}

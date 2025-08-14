@@ -1,0 +1,467 @@
+{{ 'steven-art-custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding isolate">
+    <div class="page-width">
+      
+      <div class="artist-profile-container">
+        
+        <!-- 艺术家头像和基本信息 -->
+        <div class="artist-profile-header">
+          <div class="artist-image-wrapper">
+            {% if section.settings.artist_image != blank %}
+              {%- assign artist_name = section.settings.artist_name | escape -%}
+              {{ section.settings.artist_image | image_url: width: 400 | image_tag: 
+                 loading: 'eager',
+                 alt: artist_name,
+                 class: 'artist-profile-image' }}
+            {% else %}
+              <div class="artist-image-placeholder">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                  <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+          
+          <div class="artist-info">
+            {% if section.settings.artist_name != blank %}
+              <h1 class="artist-name art-title">{{ section.settings.artist_name }}</h1>
+            {% endif %}
+            
+            {% if section.settings.artist_title != blank %}
+              <p class="artist-title-text">{{ section.settings.artist_title }}</p>
+            {% endif %}
+            
+            <!-- 社交媒体链接 -->
+            {% if section.settings.show_social_links %}
+              <div class="artist-social-links">
+                {% if section.settings.instagram_url != blank %}
+                  <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="social-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2"/>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Instagram</span>
+                  </a>
+                {% endif %}
+                
+                {% if section.settings.facebook_url != blank %}
+                  <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener" class="social-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>Facebook</span>
+                  </a>
+                {% endif %}
+                
+                {% if section.settings.email != blank %}
+                  <a href="mailto:{{ section.settings.email }}" class="social-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                      <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span>联系艺术家</span>
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- 艺术家简介 -->
+        {% if section.settings.artist_bio != blank %}
+          <div class="artist-bio">
+            <div class="section-divider"></div>
+            <div class="bio-content">
+              {{ section.settings.artist_bio | newline_to_br }}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- 艺术理念和经文 -->
+        {% if section.settings.inspiration_scripture != blank %}
+          <div class="artist-inspiration">
+            <h3>灵感来源</h3>
+            <blockquote class="quote-block">
+              "{{ section.settings.inspiration_scripture }}"
+              {% if section.settings.scripture_reference != blank %}
+                <cite>— {{ section.settings.scripture_reference }}</cite>
+              {% endif %}
+            </blockquote>
+          </div>
+        {% endif %}
+
+        <!-- 艺术风格和技法 -->
+        {% if section.settings.artistic_style != blank %}
+          <div class="artistic-details">
+            <div class="details-grid">
+              <div class="detail-item">
+                <h4>艺术风格</h4>
+                <p>{{ section.settings.artistic_style }}</p>
+              </div>
+              
+              {% if section.settings.preferred_medium != blank %}
+                <div class="detail-item">
+                  <h4>主要媒介</h4>
+                  <p>{{ section.settings.preferred_medium }}</p>
+                </div>
+              {% endif %}
+              
+              {% if section.settings.years_active != blank %}
+                <div class="detail-item">
+                  <h4>创作年限</h4>
+                  <p>{{ section.settings.years_active }}</p>
+                </div>
+              {% endif %}
+              
+              {% if section.settings.education != blank %}
+                <div class="detail-item">
+                  <h4>教育背景</h4>
+                  <p>{{ section.settings.education }}</p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- 行动号召 -->
+        <div class="artist-cta">
+          <div class="cta-buttons">
+            <a href="/pages/gallery" class="btn btn--primary">查看作品集</a>
+            <a href="/collections/original-art" class="btn btn--secondary">浏览原创作品</a>
+            {% if section.settings.commission_available %}
+              <a href="/pages/commissions" class="btn btn--outline">委托创作</a>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* 艺术家介绍页面专用样式 */
+.artist-profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.artist-profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-extra-large);
+  margin-bottom: var(--spacing-extra-large);
+}
+
+@media screen and (max-width: 768px) {
+  .artist-profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-large);
+  }
+}
+
+.artist-image-wrapper {
+  flex-shrink: 0;
+}
+
+.artist-profile-image {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-heavy);
+  border: 4px solid rgb(var(--color-steven-white));
+}
+
+.artist-image-placeholder {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-steven-light-gray), 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--color-steven-soft-gray));
+  box-shadow: var(--shadow-light);
+}
+
+.artist-info {
+  flex: 1;
+}
+
+.artist-name {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-small);
+  color: rgb(var(--color-steven-charcoal));
+}
+
+.artist-title-text {
+  font-size: 1.25rem;
+  color: rgb(var(--color-steven-gold));
+  font-weight: 600;
+  margin-bottom: var(--spacing-medium);
+}
+
+.artist-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-medium);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-extra-small);
+  padding: var(--spacing-small) var(--spacing-medium);
+  background-color: rgba(var(--color-steven-gold), 0.1);
+  color: rgb(var(--color-steven-gold));
+  border-radius: var(--border-radius-medium);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(var(--color-steven-gold), 0.3);
+}
+
+.social-link:hover {
+  background-color: rgb(var(--color-steven-gold));
+  color: rgb(var(--color-steven-white));
+  transform: translateY(-1px);
+}
+
+.artist-bio {
+  margin: var(--spacing-extra-large) 0;
+}
+
+.bio-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgb(var(--color-steven-soft-gray));
+  text-align: center;
+}
+
+.artist-inspiration {
+  margin: var(--spacing-extra-large) 0;
+  text-align: center;
+}
+
+.artist-inspiration h3 {
+  font-family: var(--font-heading-family);
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: var(--spacing-medium);
+}
+
+.artistic-details {
+  margin: var(--spacing-extra-large) 0;
+  padding: var(--spacing-large);
+  background-color: rgba(var(--color-steven-cream), 0.5);
+  border-radius: var(--border-radius-large);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-large);
+}
+
+.detail-item h4 {
+  font-family: var(--font-heading-family);
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: var(--spacing-small);
+  font-size: 1.1rem;
+}
+
+.detail-item p {
+  color: rgb(var(--color-steven-soft-gray));
+  line-height: 1.6;
+}
+
+.artist-cta {
+  text-align: center;
+  margin-top: var(--spacing-extra-large);
+  padding-top: var(--spacing-extra-large);
+  border-top: 1px solid rgba(var(--color-steven-light-gray), 0.5);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-medium);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: rgb(var(--color-steven-gold));
+  border: 2px solid rgb(var(--color-steven-gold));
+}
+
+.btn--outline:hover {
+  background-color: rgb(var(--color-steven-gold));
+  color: rgb(var(--color-steven-white));
+}
+
+@media screen and (max-width: 768px) {
+  .artist-name {
+    font-size: 2.5rem;
+  }
+  
+  .artist-profile-image,
+  .artist-image-placeholder {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Steven 艺术家介绍",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "artist_image",
+      "label": "艺术家头像"
+    },
+    {
+      "type": "text",
+      "id": "artist_name",
+      "default": "Steven",
+      "label": "艺术家姓名"
+    },
+    {
+      "type": "text",
+      "id": "artist_title",
+      "default": "基督教艺术家",
+      "label": "艺术家头衔"
+    },
+    {
+      "type": "textarea",
+      "id": "artist_bio",
+      "label": "艺术家简介",
+      "info": "详细介绍艺术家的背景和创作理念"
+    },
+    {
+      "type": "textarea",
+      "id": "inspiration_scripture",
+      "label": "灵感经文"
+    },
+    {
+      "type": "text",
+      "id": "scripture_reference",
+      "label": "经文出处",
+      "info": "例如：约翰福音 3:16"
+    },
+    {
+      "type": "text",
+      "id": "artistic_style",
+      "label": "艺术风格",
+      "info": "例如：当代现实主义，基督教象征主义"
+    },
+    {
+      "type": "text",
+      "id": "preferred_medium",
+      "label": "主要创作媒介",
+      "info": "例如：油画，水彩，丙烯画"
+    },
+    {
+      "type": "text",
+      "id": "years_active",
+      "label": "创作年限",
+      "info": "例如：2010年至今"
+    },
+    {
+      "type": "text",
+      "id": "education",
+      "label": "教育背景"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_links",
+      "default": true,
+      "label": "显示社交媒体链接"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram 链接"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook 链接"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "联系邮箱"
+    },
+    {
+      "type": "checkbox",
+      "id": "commission_available",
+      "default": false,
+      "label": "接受委托创作"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "上边距",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "下边距",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steven 艺术家介绍"
+    }
+  ]
+}
+{% endschema %}

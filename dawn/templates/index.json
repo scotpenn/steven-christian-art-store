@@ -1,0 +1,209 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Steven",
+            "heading_size": "h0"
+          }
+        },
+        "subtitle": {
+          "type": "text",
+          "settings": {
+            "text": "Art for God's Glory\n探索基督教艺术的深度与美感，每一幅作品都承载着信仰的力量与神圣的启示",
+            "text_style": "subtitle"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "探索艺术作品",
+            "button_link_1": "/collections/original-art",
+            "button_style_secondary_1": false,
+            "button_label_2": "查看画廊",
+            "button_link_2": "/pages/gallery",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "subtitle",
+        "button"
+      ],
+      "settings": {
+        "image_overlay_opacity": 30,
+        "image_height": "large",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false
+      }
+    },
+    "artist_introduction": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "信仰引领的画笔",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>作为一名基督教艺术家，Steven致力于通过画笔传达神的荣耀与爱。每一幅作品都是祷告的结果，是圣经真理在画布上的体现，邀请观者进入更深的属灵体验。</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "了解艺术家",
+            "button_link": "/pages/about-artist"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "color_scheme": "background-2",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "background-2",
+        "mobile_content_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "featured_original_art": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "精选原创作品",
+        "heading_size": "h2",
+        "description": "<p>独一无二的原创艺术品，每件作品都有其独特的故事和灵感来源</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "original-masterpieces",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "columns_mobile": "1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "inspirational_quote": {
+      "type": "rich-text",
+      "blocks": {
+        "quote": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"你们或吃或喝，无论做什么，都要为荣耀神而行。\"</em></p><p>— 哥林多前书 10:31</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "featured_merchandise": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "艺术衍生精品",
+        "heading_size": "h2",
+        "description": "<p>将Steven的艺术带入日常生活，精美的印刷品和生活用品</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "art-merchandise",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "color_scheme": "background-2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "newsletter_signup": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "订阅最新消息",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>获取Steven最新作品发布、画展信息和创作故事的第一手资讯</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "artist_introduction",
+    "featured_original_art",
+    "inspirational_quote",
+    "featured_merchandise",
+    "newsletter_signup"
+  ]
+}

@@ -1,0 +1,292 @@
+/* Steven's Christian Art Store - Custom Design System */
+
+:root {
+  /* 基于PRD的颜色系统 - Christian Art Design Palette */
+  --color-steven-cream: 250, 248, 245;        /* #FAF8F5 - 奶白色背景 */
+  --color-steven-charcoal: 51, 51, 51;        /* #333333 - 深灰文字 */
+  --color-steven-gold: 189, 178, 138;         /* #BDB28A - 金色强调 */
+  --color-steven-soft-gray: 102, 102, 102;    /* #666666 - 次要文字 */
+  --color-steven-light-gray: 240, 240, 240;   /* #F0F0F0 - 浅灰边框 */
+  --color-steven-white: 255, 255, 255;        /* #FFFFFF - 纯白 */
+  --color-steven-warm-gold: 180, 165, 125;    /* #B4A57D - 暖金色悬停 */
+  
+  /* 覆盖Dawn默认颜色 */
+  --color-background: var(--color-steven-cream);
+  --color-foreground: var(--color-steven-charcoal);
+  --color-button: var(--color-steven-gold);
+  --color-button-text: var(--color-steven-white);
+  --color-shadow: var(--color-steven-charcoal);
+  --color-base-accent-1: var(--color-steven-gold);
+  --color-base-accent-2: var(--color-steven-light-gray);
+  
+  /* 字体系统 - 基于PRD要求 */
+  --font-heading-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --font-body-style: normal;
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+  --font-heading-weight: 400;
+  
+  /* 字体大小系统 - 优雅层次 */
+  --font-heading-scale: 1.3;
+  --font-size-large: calc(var(--font-size-base) * 1.25);
+  --font-size-small: calc(var(--font-size-base) * 0.875);
+  --font-size-extra-small: calc(var(--font-size-base) * 0.75);
+  
+  /* 间距系统 - 慷慨留白 */
+  --spacing-extra-small: 0.5rem;
+  --spacing-small: 1rem; 
+  --spacing-medium: 1.5rem;
+  --spacing-large: 2rem;
+  --spacing-extra-large: 3rem;
+  --spacing-huge: 4rem;
+  
+  /* 圆角系统 - 温和现代 */
+  --border-radius-small: 0.25rem;
+  --border-radius-medium: 0.5rem;
+  --border-radius-large: 1rem;
+  
+  /* 阴影系统 - 微妙优雅 */
+  --shadow-light: 0 1px 3px rgba(var(--color-steven-charcoal), 0.1);
+  --shadow-medium: 0 4px 6px rgba(var(--color-steven-charcoal), 0.1);
+  --shadow-heavy: 0 10px 25px rgba(var(--color-steven-charcoal), 0.15);
+}
+
+/* 导入Google字体 */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* 全局字体应用 */
+body {
+  font-family: var(--font-body-family);
+  color: rgb(var(--color-foreground));
+  background-color: rgb(var(--color-background));
+  line-height: 1.6;
+}
+
+/* 标题字体应用 */
+h1, h2, h3, h4, h5, h6, 
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.3;
+  color: rgb(var(--color-foreground));
+}
+
+/* 特殊的艺术品展示标题 */
+.art-title {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  font-style: italic;
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: var(--spacing-medium);
+}
+
+/* 按钮重新设计 - 优雅简约 */
+.btn, 
+.button,
+button[type="submit"],
+.shopify-payment-button__button {
+  background-color: rgb(var(--color-steven-gold));
+  color: rgb(var(--color-steven-white));
+  border: none;
+  padding: var(--spacing-small) var(--spacing-large);
+  border-radius: var(--border-radius-small);
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.025em;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-light);
+}
+
+.btn:hover,
+.button:hover,
+button[type="submit"]:hover {
+  background-color: rgb(var(--color-steven-warm-gold));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* 链接样式 - 金色强调 */
+a {
+  color: rgb(var(--color-steven-gold));
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: rgb(var(--color-steven-warm-gold));
+  text-decoration: underline;
+}
+
+/* 卡片组件 - 艺术品展示 */
+.card {
+  background-color: rgb(var(--color-steven-white));
+  border-radius: var(--border-radius-medium);
+  box-shadow: var(--shadow-light);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-heavy);
+  transform: translateY(-2px);
+}
+
+/* 产品卡片特殊样式 */
+.product-card {
+  border: 1px solid rgba(var(--color-steven-light-gray), 0.5);
+}
+
+.product-card__title {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  color: rgb(var(--color-steven-charcoal));
+}
+
+/* 艺术画廊专用样式 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-large);
+  padding: var(--spacing-large);
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-medium);
+  box-shadow: var(--shadow-medium);
+  transition: all 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-heavy);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 艺术品详情页样式 */
+.artwork-details {
+  background-color: rgb(var(--color-steven-white));
+  padding: var(--spacing-large);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-light);
+  margin: var(--spacing-large) 0;
+}
+
+.artwork-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-medium);
+  margin-top: var(--spacing-medium);
+  font-size: var(--font-size-small);
+  color: rgb(var(--color-steven-soft-gray));
+}
+
+.artwork-meta span {
+  padding: var(--spacing-extra-small) var(--spacing-small);
+  background-color: rgba(var(--color-steven-gold), 0.1);
+  border-radius: var(--border-radius-small);
+}
+
+/* 导航栏定制 */
+.header {
+  background-color: rgba(var(--color-steven-white), 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(var(--color-steven-light-gray), 0.3);
+  box-shadow: var(--shadow-light);
+}
+
+.header__menu-item a {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  color: rgb(var(--color-steven-charcoal));
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+
+/* Logo样式 */
+.header__logo {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  font-size: 1.5em;
+  color: rgb(var(--color-steven-charcoal));
+}
+
+/* 页脚样式 */
+.footer {
+  background-color: rgb(var(--color-steven-charcoal));
+  color: rgb(var(--color-steven-cream));
+  padding: var(--spacing-extra-large) 0 var(--spacing-large);
+}
+
+.footer a {
+  color: rgb(var(--color-steven-gold));
+}
+
+.footer a:hover {
+  color: rgb(var(--color-steven-warm-gold));
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-medium);
+  }
+  
+  .artwork-details {
+    padding: var(--spacing-medium);
+    margin: var(--spacing-medium) 0;
+  }
+  
+  .artwork-meta {
+    flex-direction: column;
+    gap: var(--spacing-small);
+  }
+}
+
+/* 特殊装饰元素 - 基督教艺术风格 */
+.section-divider {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(var(--color-steven-gold)),
+    transparent
+  );
+  margin: var(--spacing-extra-large) auto;
+}
+
+.quote-block {
+  font-family: var(--font-heading-family);
+  font-style: italic;
+  font-size: var(--font-size-large);
+  text-align: center;
+  color: rgb(var(--color-steven-soft-gray));
+  padding: var(--spacing-large);
+  border-left: 3px solid rgb(var(--color-steven-gold));
+  background-color: rgba(var(--color-steven-gold), 0.05);
+  border-radius: var(--border-radius-medium);
+  margin: var(--spacing-extra-large) 0;
+}
+
+/* 加载动画 - 优雅过渡 */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}

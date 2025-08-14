@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "gallery_hero": {
+      "type": "image-banner",
+      "settings": {
+        "image_overlay_opacity": 20,
+        "image_height": "medium",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false
+      }
+    },
+    "gallery_content": {
+      "type": "steven-gallery",
+      "settings": {
+        "title": "艺术画廊",
+        "subtitle": "探索Steven的基督教艺术创作之旅",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "enable_filtering": true,
+        "show_lightbox": true,
+        "color_scheme": "background-1"
+      }
+    },
+    "artist_statement": {
+      "type": "rich-text",
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "gallery_hero",
+    "gallery_content", 
+    "artist_statement"
+  ]
+}

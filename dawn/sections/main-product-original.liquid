@@ -1,0 +1,617 @@
+{{ 'steven-art-custom.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+
+{%- assign first_3d_model = product.media | where: "media_type", "model" | first -%}
+{%- if first_3d_model -%}
+  {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
+  <link id="ModelViewerStyle" rel="stylesheet" href="https://cdn.shopify.com/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'">
+  <link id="ModelViewerOverride" rel="stylesheet" href="{{ 'component-model-viewer-ui.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- if first_3d_model -%}
+  <script type="application/json" id="ProductJSON-{{ product.id }}">
+    {{ product.media | where: 'media_type', 'model' | json }}
+  </script>
+  <script src="{{ 'product-model.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="product-original-wrapper">
+      
+      <!-- 艺术品图片部分 -->
+      <div class="product__media-wrapper {% if section.settings.media_position == 'left' %}media--left{% else %}media--right{% endif %}">
+        <div class="product__media-container">
+          
+          <!-- 主图片显示 -->
+          <div class="product__main-media">
+            {% if product.featured_media %}
+              <div class="artwork-main-image">
+                {%- assign featured_image_alt = product.featured_media.alt | escape -%}
+                {{ product.featured_media | image_url: width: 1200 | image_tag: 
+                   loading: 'eager',
+                   alt: featured_image_alt,
+                   class: 'artwork-image',
+                   id: 'main-artwork-image' }}
+                
+                <!-- 水印 -->
+                <div class="artwork-watermark">
+                  <span>© Steven's Christian Art - Original</span>
+                </div>
+                
+                <!-- 缩放按钮 -->
+                {% if section.settings.image_zoom == 'lightbox' %}
+                  <button class="artwork-zoom-btn" data-image="{{ product.featured_media | image_url: width: 2000 }}">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M11 2C15.97 2 20 6.03 20 11C20 15.97 15.97 20 11 20C6.03 20 2 15.97 2 11C2 6.03 6.03 2 11 2ZM11 4C7.13 4 4 7.13 4 11C4 14.87 7.13 18 11 18C14.87 18 18 14.87 18 11C18 7.13 14.87 4 11 4ZM10 7H12V10H15V12H12V15H10V12H7V10H10V7Z" fill="currentColor"/>
+                    </svg>
+                  </button>
+                {% endif %}
+              </div>
+            {% else %}
+              <div class="artwork-placeholder">
+                <span>艺术作品图片即将上传</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- 缩略图导航 -->
+          {% if product.media.size > 1 %}
+            <div class="product__media-thumbnails">
+              {% for media in product.media limit: 6 %}
+                <button class="product__media-thumbnail {% if forloop.first %}active{% endif %}"
+                        data-media-id="{{ media.id }}"
+                        data-image="{{ media | image_url: width: 1200 }}">
+                  {%- assign media_alt = media.alt | escape -%}
+                  {{ media | image_url: width: 150 | image_tag: 
+                     loading: 'lazy',
+                     alt: media_alt,
+                     class: 'thumbnail-image' }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+        </div>
+      </div>
+
+      <!-- 产品信息部分 -->
+      <div class="product__info-wrapper">
+        <div class="product__info {% if section.settings.enable_sticky_info %}sticky-info{% endif %}">
+          
+          <!-- 作品标题 -->
+          <div class="product__title-wrapper">
+            <h1 class="product__title art-title">
+              {{ product.title | escape }}
+            </h1>
+            
+            <!-- 作品类型标签 -->
+            <div class="artwork-type-badge">
+              <span class="badge badge--original">原创作品</span>
+              <span class="badge badge--unique">唯一版本</span>
+            </div>
+          </div>
+
+          <!-- 价格 -->
+          <div class="product__price-wrapper">
+            <div class="price price--large price--show-badge" id="price-{{ section.id }}">
+              {%- render 'price', product: product, use_variant: true, show_badges: true, price_class: 'price--large' -%}
+            </div>
+          </div>
+
+          <!-- 艺术品详细信息 -->
+          <div class="artwork-specifications">
+            {% if product.metafields.custom.artwork_year %}
+              <div class="spec-item">
+                <span class="spec-label">创作年份：</span>
+                <span class="spec-value">{{ product.metafields.custom.artwork_year }}</span>
+              </div>
+            {% endif %}
+            
+            {% if product.metafields.custom.artwork_medium %}
+              <div class="spec-item">
+                <span class="spec-label">创作媒介：</span>
+                <span class="spec-value">{{ product.metafields.custom.artwork_medium }}</span>
+              </div>
+            {% endif %}
+            
+            {% if product.metafields.custom.artwork_dimensions %}
+              <div class="spec-item">
+                <span class="spec-label">作品尺寸：</span>
+                <span class="spec-value">{{ product.metafields.custom.artwork_dimensions }}</span>
+              </div>
+            {% endif %}
+            
+            {% if product.metafields.custom.artwork_frame %}
+              <div class="spec-item">
+                <span class="spec-label">装裱状态：</span>
+                <span class="spec-value">{{ product.metafields.custom.artwork_frame }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- 灵感经文 -->
+          {% if product.metafields.custom.scripture_inspiration %}
+            <div class="scripture-inspiration">
+              <h4>灵感经文</h4>
+              <blockquote class="quote-block">
+                "{{ product.metafields.custom.scripture_inspiration }}"
+              </blockquote>
+            </div>
+          {% endif %}
+
+          <!-- 产品描述 -->
+          {% if product.description != blank %}
+            <div class="product__description rte">
+              {{ product.description }}
+            </div>
+          {% endif %}
+
+          <!-- 购买表单 -->
+          <product-form class="product-form">
+            <form action="{{ routes.cart_add_url }}" method="post" 
+                  enctype="multipart/form-data" 
+                  id="product-form-{{ section.id }}">
+              
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              
+              <!-- 库存状态 -->
+              <div class="product__inventory">
+                {% if product.available %}
+                  <div class="inventory-status available">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="8" r="8" fill="#22c55e"/>
+                      <path d="M6 8L7.5 9.5L10.5 6.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>此原创作品现在可购买</span>
+                  </div>
+                {% else %}
+                  <div class="inventory-status sold">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="8" r="8" fill="#ef4444"/>
+                      <path d="M6 6L10 10M6 10L10 6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>此作品已售出</span>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- 购买按钮 -->
+              <div class="product-form__buttons">
+                {% if product.available %}
+                  <button type="submit" 
+                          name="add"
+                          class="btn product-form__cart-submit btn--full-width btn--secondary"
+                          {% unless product.available %}disabled{% endunless %}>
+                    <span>购买原创作品</span>
+                    <div class="loading-overlay__spinner hidden">
+                      {%- render 'loading-spinner' -%}
+                    </div>
+                  </button>
+                {% else %}
+                  <button type="button" class="btn btn--full-width btn--disabled" disabled>
+                    作品已售出
+                  </button>
+                {% endif %}
+              </div>
+
+              <!-- 安全保障信息 -->
+              <div class="purchase-guarantees">
+                <div class="guarantee-item">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2L12.5 7H18L14 10.5L15.5 16L10 13L4.5 16L6 10.5L2 7H7.5L10 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  </svg>
+                  <span>真品保证证书</span>
+                </div>
+                
+                <div class="guarantee-item">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 1C14.42 1 18 4.58 18 9C18 14.9 10 19 10 19S2 14.9 2 9C2 4.58 5.58 1 10 1Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  </svg>
+                  <span>专业包装配送</span>
+                </div>
+                
+                <div class="guarantee-item">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 1L13 4H19V10C19 15 10 19 10 19S1 15 1 10V4H7L10 1Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                  </svg>
+                  <span>运输保险覆盖</span>
+                </div>
+              </div>
+
+            </form>
+          </product-form>
+
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- 图片放大灯箱 -->
+<div id="artwork-lightbox" class="artwork-lightbox-modal" style="display: none;">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content">
+    <button class="lightbox-close">&times;</button>
+    <div class="lightbox-image-container">
+      <img src="" alt="" class="lightbox-image">
+    </div>
+  </div>
+</div>
+
+<style>
+/* 原创艺术品产品页专用样式 */
+.product-original-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-extra-large);
+  align-items: start;
+}
+
+@media screen and (max-width: 999px) {
+  .product-original-wrapper {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-large);
+  }
+}
+
+.artwork-main-image {
+  position: relative;
+  background-color: rgb(var(--color-steven-white));
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+  box-shadow: var(--shadow-heavy);
+}
+
+.artwork-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.artwork-watermark {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(var(--color-steven-charcoal), 0.8);
+  color: rgb(var(--color-steven-white));
+  padding: 5px 12px;
+  font-size: 0.875rem;
+  border-radius: var(--border-radius-small);
+  font-weight: 500;
+}
+
+.artwork-zoom-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(var(--color-steven-white), 0.9);
+  color: rgb(var(--color-steven-charcoal));
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.artwork-zoom-btn:hover {
+  background: rgb(var(--color-steven-white));
+  transform: scale(1.1);
+}
+
+.product__media-thumbnails {
+  display: flex;
+  gap: var(--spacing-small);
+  margin-top: var(--spacing-medium);
+  flex-wrap: wrap;
+}
+
+.product__media-thumbnail {
+  width: 80px;
+  height: 80px;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.product__media-thumbnail.active,
+.product__media-thumbnail:hover {
+  border-color: rgb(var(--color-steven-gold));
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artwork-type-badge {
+  display: flex;
+  gap: var(--spacing-small);
+  margin: var(--spacing-small) 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-extra-small) var(--spacing-small);
+  border-radius: var(--border-radius-small);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.badge--original {
+  background-color: rgba(var(--color-steven-gold), 0.1);
+  color: rgb(var(--color-steven-gold));
+  border: 1px solid rgba(var(--color-steven-gold), 0.3);
+}
+
+.badge--unique {
+  background-color: rgba(var(--color-steven-charcoal), 0.1);
+  color: rgb(var(--color-steven-charcoal));
+  border: 1px solid rgba(var(--color-steven-charcoal), 0.3);
+}
+
+.artwork-specifications {
+  background-color: rgba(var(--color-steven-gold), 0.05);
+  padding: var(--spacing-medium);
+  border-radius: var(--border-radius-medium);
+  border-left: 4px solid rgb(var(--color-steven-gold));
+  margin: var(--spacing-large) 0;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-small);
+}
+
+.spec-item:last-child {
+  margin-bottom: 0;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: rgb(var(--color-steven-charcoal));
+}
+
+.spec-value {
+  color: rgb(var(--color-steven-soft-gray));
+}
+
+.scripture-inspiration {
+  margin: var(--spacing-large) 0;
+}
+
+.scripture-inspiration h4 {
+  font-family: var(--font-heading-family);
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: var(--spacing-small);
+}
+
+.inventory-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  padding: var(--spacing-small);
+  border-radius: var(--border-radius-medium);
+  margin-bottom: var(--spacing-medium);
+  font-weight: 500;
+}
+
+.inventory-status.available {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: rgb(34, 197, 94);
+}
+
+.inventory-status.sold {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: rgb(239, 68, 68);
+}
+
+.purchase-guarantees {
+  margin-top: var(--spacing-large);
+  padding: var(--spacing-medium);
+  background-color: rgba(var(--color-steven-cream), 0.5);
+  border-radius: var(--border-radius-medium);
+}
+
+.guarantee-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  margin-bottom: var(--spacing-small);
+  color: rgb(var(--color-steven-soft-gray));
+  font-size: 0.875rem;
+}
+
+.guarantee-item:last-child {
+  margin-bottom: 0;
+}
+
+.guarantee-item svg {
+  color: rgb(var(--color-steven-gold));
+  flex-shrink: 0;
+}
+
+.sticky-info {
+  position: sticky;
+  top: var(--spacing-large);
+}
+
+/* 灯箱样式 */
+.artwork-lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artwork-lightbox-modal .lightbox-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 缩略图切换功能
+  const thumbnails = document.querySelectorAll('.product__media-thumbnail');
+  const mainImage = document.getElementById('main-artwork-image');
+  const zoomBtn = document.querySelector('.artwork-zoom-btn');
+  
+  thumbnails.forEach(thumbnail => {
+    thumbnail.addEventListener('click', function() {
+      const imageUrl = this.getAttribute('data-image');
+      
+      // 更新主图片
+      mainImage.src = imageUrl;
+      
+      // 更新缩放按钮
+      if (zoomBtn) {
+        zoomBtn.setAttribute('data-image', imageUrl.replace('width=1200', 'width=2000'));
+      }
+      
+      // 更新活跃状态
+      thumbnails.forEach(thumb => thumb.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  
+  // 图片缩放功能
+  const lightbox = document.getElementById('artwork-lightbox');
+  const lightboxImage = lightbox?.querySelector('.lightbox-image');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
+  const lightboxBackdrop = lightbox?.querySelector('.lightbox-backdrop');
+  
+  if (zoomBtn && lightbox) {
+    zoomBtn.addEventListener('click', function() {
+      const fullImageUrl = this.getAttribute('data-image');
+      lightboxImage.src = fullImageUrl;
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  }
+  
+  // 关闭灯箱
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+  }
+  
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxBackdrop?.addEventListener('click', closeLightbox);
+  
+  // ESC键关闭
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightbox && lightbox.style.display !== 'none') {
+      closeLightbox();
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "原创艺术品产品页",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "启用粘性产品信息"
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "小"
+        },
+        {
+          "value": "medium",
+          "label": "中"
+        },
+        {
+          "value": "large",
+          "label": "大"
+        }
+      ],
+      "default": "large",
+      "label": "媒体大小"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "左侧"
+        },
+        {
+          "value": "right",
+          "label": "右侧"
+        }
+      ],
+      "default": "left",
+      "label": "媒体位置"
+    },
+    {
+      "type": "select",
+      "id": "image_zoom",
+      "options": [
+        {
+          "value": "lightbox",
+          "label": "灯箱"
+        },
+        {
+          "value": "none",
+          "label": "无"
+        }
+      ],
+      "default": "lightbox",
+      "label": "图片缩放"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "background-1"
+    }
+  ]
+}
+{% endschema %}

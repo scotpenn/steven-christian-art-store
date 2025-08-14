@@ -1,0 +1,110 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Shopify
+.shopify/
+config/settings_data.json
+
+# MacOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs
+*.log
+
+# Claude system files
+.claude/
+.claude.json
+.claude.json.backup
+
+# Docker
+.docker/
+
+# Other system files
+.Trash/
+.local/
+.matplotlib/
+.mcp-auth/
+.mono/
+.mysql_history
+.npm/
+.ollama/
+.oracle_jre_usage/
+.profile
+.putty/
+.python_history
+.ssh/
+.swiftpm/
+.viminfo
+.vscode/
+.zprofile
+.zsh_history
+.zsh_sessions/
+.zshrc
+.lmstudio/
+
+# Binary files
+*.dylib
+*.so
+*.dll
+*.exe
+
+# Large directories that shouldn't be in repo
+Applications/
+"Applications (Parallels)/"
+CLICK_TO_CRM/
+"Creative Cloud Files Personal Account sales@pcahydro.com 4B6C1E576115B17D0A495E63@AdobeID/"
+"Creative Cloud Files scot@bestofgrow.ca dc5bc82e4a87bb8e3624e603897aed622194ed51d6af6f3b922f88bdaf387cd1/"
+"Creative Cloud Files yipeng.pan@mytwu.ca 30ed0ab2a758188966672b3ca0856a3a3f8c30a9e777cf18b524cb547c4d41f3/"
+Desktop/
+Documents/
+Downloads/
+GAME/
+GIT/
+"Google Drive"
+Library/
+"Local Sites/"
+Movies/
+Music/
+"POKEMEN PY/"
+Pictures/
+Public/
+"SANMU YOUTUBE TOOL/"
+Sites/
+VoxEdit/
+YouTube_Dashboard_Desktop_v1/
+app/
+"iCloud云盘（归档） - 1/"
+"iCloud云盘（归档）/"
+jp-pokemon-cafe/
+myproject/
+plantlist.pub
+selenium_env/
+user_database.db
+venv-news/
+venv/
+website/
+with-supabase-app/
+wordpress/
+"在家目录下创建虚拟环境，可自定义路径/"

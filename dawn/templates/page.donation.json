@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "donation_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "爱心与奉献",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "施比受更为有福 - 在基督的爱中分享与给予",
+            "text_style": "subtitle"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "image_overlay_opacity": 30,
+        "image_height": "medium",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false
+      }
+    },
+    "donation_support": {
+      "type": "steven-donation",
+      "settings": {
+        "title": "支持Steven的艺术创作",
+        "subtitle": "您的每一份支持都是对基督教艺术的珍贵投资",
+        "description": "<p>作为一名独立的基督教艺术家，Steven致力于创作具有属灵深度的艺术作品。您的支持将直接帮助他继续这一神圣的创作使命，让更多人通过艺术感受神的美好。</p>",
+        "info_title": "支持艺术创作",
+        "preset_amounts": "10, 25, 50, 100",
+        "show_impact": true,
+        "show_purpose_options": true,
+        "show_message_option": true,
+        "button_text": "立即支持",
+        "thank_you_message": "<p>感谢您对基督教艺术的支持！每一份爱心都将化作画布上的色彩，传递神的荣耀与美好。</p>",
+        "color_scheme": "background-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "divider": {
+      "type": "rich-text",
+      "blocks": {
+        "divider_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>• • •</p>"
+          }
+        }
+      },
+      "block_order": [
+        "divider_text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "giving_stories": {
+      "type": "steven-giving-stories",
+      "blocks": {
+        "quote_1": {
+          "type": "giving_quote",
+          "settings": {
+            "quote": "<p>各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。</p>",
+            "scripture": "哥林多后书 9:7"
+          }
+        },
+        "stats": {
+          "type": "giving_stats",
+          "settings": {
+            "stats_title": "我们的奉献足迹",
+            "total_amount": "$2,500+",
+            "organizations_count": "8+",
+            "years_giving": "3+",
+            "lives_touched": "50+"
+          }
+        },
+        "story_1": {
+          "type": "giving_story",
+          "settings": {
+            "organization": "当地儿童慈善基金会",
+            "amount": "$500",
+            "date": "2024年春季",
+            "story": "<p>当我们听说当地儿童慈善基金会正在为困难家庭的孩子们筹集教育资金时，我们决定将《希望之光》这幅作品的销售收入全部捐出。艺术不仅能够感动人心，更应该成为传递爱心的桥梁。</p>",
+            "impact": "<p>这笔捐款帮助了15名儿童获得了为期一年的课后辅导，让他们在学业上取得了显著进步，其中3名孩子的成绩从班级后25%提升到前50%。</p>",
+            "link_text": "了解更多",
+            "link": ""
+          }
+        },
+        "story_2": {
+          "type": "giving_story",
+          "settings": {
+            "organization": "城市流浪者收容所",
+            "amount": "$300",
+            "date": "2023年冬季",
+            "story": "<p>寒冷的冬夜里，我们想到那些无家可归的人们。通过售出《温暖的拥抱》这幅作品，我们为城市流浪者收容所提供了一批保暖用品和热餐。</p>",
+            "impact": "<p>这笔捐款为30多位流浪者提供了温暖的冬夜庇护，其中有5位在我们的帮助下重新找到了工作和住所。</p>",
+            "link_text": "查看详情",
+            "link": ""
+          }
+        },
+        "story_3": {
+          "type": "giving_story",
+          "settings": {
+            "organization": "老年人关怀中心",
+            "amount": "$400",
+            "date": "2023年秋季",
+            "story": "<p>为了给孤独的老年人带去关怀，我们将《黄昏的祷告》的销售收入捐献给老年人关怀中心，用于改善他们的生活环境和精神慰藉活动。</p>",
+            "impact": "<p>这笔捐款帮助中心购买了新的活动设备，并资助了为期6个月的艺术疗愈课程，让25位老人重新找到了生活的乐趣。</p>",
+            "link_text": "了解项目",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "stats",
+        "story_1",
+        "story_2",
+        "story_3"
+      ],
+      "settings": {
+        "title": "我们的奉献故事",
+        "subtitle": "分享即是祝福，奉献即是恩典",
+        "philosophy": "<p><em>\"施比受更为有福\"</em> - 使徒行传 20:35</p><p>作为蒙恩的艺术家，Steven深信艺术的恩赐不仅是为了个人的表达，更是为了服务他人、荣耀神。我们将艺术销售收入的一部分定期捐献给各种慈善机构，希望通过我们微薄的力量，为这个世界带来更多的爱与希望。</p>",
+        "call_to_action": "<p>如果您也希望参与到这份爱心事业中，我们邀请您考虑通过支持Steven的艺术创作，间接参与到这些有意义的慈善项目中来。每一幅作品的购买，都是对爱心循环的延续。</p>",
+        "cta_button_text": "支持我们的使命",
+        "cta_button_link": "/collections/original-art",
+        "color_scheme": "background-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "newsletter_signup": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "接收我们的爱心动态",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>订阅我们的邮件，获取最新的奉献故事、艺术作品发布和慈善项目进展</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "settings": {
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "donation_hero",
+    "donation_support",
+    "divider",
+    "giving_stories",
+    "newsletter_signup"
+  ]
+}

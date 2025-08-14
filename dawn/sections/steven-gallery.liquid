@@ -1,0 +1,535 @@
+{{ 'steven-art-custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-{{ section.id }}-padding isolate">
+    <div class="page-width">
+      {% if section.settings.title != blank or section.settings.subtitle != blank %}
+        <div class="section-header text-center">
+          {% if section.settings.title != blank %}
+            <h1 class="art-title">{{ section.settings.title }}</h1>
+          {% endif %}
+          {% if section.settings.subtitle != blank %}
+            <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+          {% endif %}
+          <div class="section-divider"></div>
+        </div>
+      {% endif %}
+
+      {% comment %} 画廊筛选器 {% endcomment %}
+      {% if section.settings.enable_filtering and section.blocks.size > 0 %}
+        <div class="gallery-filters text-center" style="margin-bottom: var(--spacing-large);">
+          <button class="gallery-filter-btn active" data-filter="all">全部作品</button>
+          {% for block in section.blocks %}
+            {% if block.settings.category != blank %}
+              <button class="gallery-filter-btn" data-filter="{{ block.settings.category | handle }}">{{ block.settings.category }}</button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% comment %} 画廊网格 {% endcomment %}
+      <div class="gallery-grid" id="gallery-{{ section.id }}">
+        {% for block in section.blocks %}
+          <div class="gallery-item" 
+               data-category="{{ block.settings.category | handle | default: 'all' }}"
+               {{ block.shopify_attributes }}>
+            
+            {% if block.settings.image != blank %}
+              <div class="gallery-item__image">
+                {% if section.settings.show_lightbox %}
+                  <a href="{{ block.settings.image | image_url: width: 1200 }}" 
+                     class="gallery-lightbox"
+                     data-title="{{ block.settings.title }}"
+                     data-description="{{ block.settings.description }}"
+                     data-year="{{ block.settings.year }}"
+                     data-medium="{{ block.settings.medium }}"
+                     data-dimensions="{{ block.settings.dimensions }}">
+                {% endif %}
+                
+                {{ block.settings.image | image_url: width: 600 | image_tag: 
+                   loading: 'lazy',
+                   alt: block.settings.title,
+                   class: 'gallery-image' }}
+                   
+                {% comment %} 水印覆盖 {% endcomment %}
+                <div class="gallery-watermark">
+                  <span>© Steven's Christian Art</span>
+                </div>
+                
+                {% if section.settings.show_lightbox %}
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if block.settings.title != blank or block.settings.description != blank %}
+              <div class="gallery-item__content">
+                {% if block.settings.title != blank %}
+                  <h3 class="gallery-item__title">{{ block.settings.title }}</h3>
+                {% endif %}
+                
+                <div class="artwork-meta">
+                  {% if block.settings.year != blank %}
+                    <span>{{ block.settings.year }}</span>
+                  {% endif %}
+                  {% if block.settings.medium != blank %}
+                    <span>{{ block.settings.medium }}</span>
+                  {% endif %}
+                  {% if block.settings.dimensions != blank %}
+                    <span>{{ block.settings.dimensions }}</span>
+                  {% endif %}
+                </div>
+
+                {% if block.settings.description != blank %}
+                  <div class="gallery-item__description">
+                    {{ block.settings.description | truncatewords: 15 }}
+                  </div>
+                {% endif %}
+
+                {% if block.settings.scripture != blank %}
+                  <div class="gallery-scripture">
+                    <em>"{{ block.settings.scripture }}"</em>
+                  </div>
+                {% endif %}
+
+                {% if block.settings.show_purchase_link and block.settings.product_handle != blank %}
+                  <a href="/products/{{ block.settings.product_handle }}" class="btn gallery-purchase-btn">
+                    查看原作
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% comment %} 如果没有设置块，显示占位符 {% endcomment %}
+      {% if section.blocks.size == 0 %}
+        <div class="text-center" style="padding: var(--spacing-huge) 0;">
+          <h3>画廊正在筹备中</h3>
+          <p>Steven的精美艺术作品即将展示...</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% comment %} Lightbox Modal {% endcomment %}
+{% if section.settings.show_lightbox %}
+<div id="gallery-lightbox" class="gallery-lightbox-modal" style="display: none;">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content">
+    <button class="lightbox-close">&times;</button>
+    <div class="lightbox-image-container">
+      <img src="" alt="" class="lightbox-image">
+    </div>
+    <div class="lightbox-info">
+      <h3 class="lightbox-title"></h3>
+      <div class="lightbox-meta"></div>
+      <p class="lightbox-description"></p>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<style>
+/* 画廊特定样式 */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-small);
+}
+
+.gallery-filter-btn {
+  background: transparent;
+  border: 1px solid rgb(var(--color-steven-gold));
+  color: rgb(var(--color-steven-gold));
+  padding: var(--spacing-extra-small) var(--spacing-medium);
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-body-family);
+}
+
+.gallery-filter-btn:hover,
+.gallery-filter-btn.active {
+  background-color: rgb(var(--color-steven-gold));
+  color: rgb(var(--color-steven-white));
+}
+
+.gallery-watermark {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(var(--color-steven-charcoal), 0.7);
+  color: rgb(var(--color-steven-white));
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  border-radius: var(--border-radius-small);
+}
+
+.gallery-item__content {
+  padding: var(--spacing-medium);
+}
+
+.gallery-item__title {
+  font-family: var(--font-heading-family);
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-small);
+  color: rgb(var(--color-steven-charcoal));
+}
+
+.gallery-scripture {
+  margin-top: var(--spacing-small);
+  padding: var(--spacing-small);
+  background: rgba(var(--color-steven-gold), 0.05);
+  border-left: 3px solid rgb(var(--color-steven-gold));
+  border-radius: var(--border-radius-small);
+  font-style: italic;
+  color: rgb(var(--color-steven-soft-gray));
+}
+
+/* Lightbox 样式 */
+.gallery-lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: rgb(var(--color-steven-white));
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(var(--color-steven-charcoal), 0.8);
+  color: rgb(var(--color-steven-white));
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.lightbox-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-medium);
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.lightbox-info {
+  padding: var(--spacing-large);
+  border-top: 1px solid rgba(var(--color-steven-light-gray), 0.3);
+}
+
+@media screen and (min-width: 1000px) {
+  .lightbox-content {
+    flex-direction: row;
+    max-width: 80vw;
+  }
+  
+  .lightbox-image-container {
+    flex: 2;
+  }
+  
+  .lightbox-info {
+    flex: 1;
+    border-top: none;
+    border-left: 1px solid rgba(var(--color-steven-light-gray), 0.3);
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 画廊筛选功能
+  const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const filter = this.getAttribute('data-filter');
+      
+      // 更新活跃状态
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+      
+      // 筛选项目
+      galleryItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.style.display = 'block';
+          item.classList.add('fade-in');
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+  
+  // Lightbox功能
+  const lightboxLinks = document.querySelectorAll('.gallery-lightbox');
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImage = lightbox?.querySelector('.lightbox-image');
+  const lightboxTitle = lightbox?.querySelector('.lightbox-title');
+  const lightboxMeta = lightbox?.querySelector('.lightbox-meta');
+  const lightboxDescription = lightbox?.querySelector('.lightbox-description');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
+  const lightboxBackdrop = lightbox?.querySelector('.lightbox-backdrop');
+  
+  lightboxLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const imageUrl = this.getAttribute('href');
+      const title = this.getAttribute('data-title') || '';
+      const description = this.getAttribute('data-description') || '';
+      const year = this.getAttribute('data-year') || '';
+      const medium = this.getAttribute('data-medium') || '';
+      const dimensions = this.getAttribute('data-dimensions') || '';
+      
+      // 填充内容
+      lightboxImage.src = imageUrl;
+      lightboxImage.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxDescription.textContent = description;
+      
+      // 构建meta信息
+      const metaInfo = [year, medium, dimensions].filter(item => item).join(' • ');
+      lightboxMeta.innerHTML = metaInfo ? `<div class="artwork-meta">${metaInfo}</div>` : '';
+      
+      // 显示lightbox
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  
+  // 关闭lightbox
+  function closeLightbox() {
+    lightbox.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+  
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxBackdrop?.addEventListener('click', closeLightbox);
+  
+  // ESC键关闭
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightbox.style.display !== 'none') {
+      closeLightbox();
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Steven 艺术画廊",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "艺术画廊",
+      "label": "画廊标题"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "探索Steven的基督教艺术创作之旅",
+      "label": "副标题"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "桌面端列数"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1列"
+        },
+        {
+          "value": "2", 
+          "label": "2列"
+        }
+      ],
+      "default": "1",
+      "label": "移动端列数"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "启用分类筛选"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_lightbox",
+      "default": true,
+      "label": "启用灯箱效果"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "上边距",
+      "default": 60
+    },
+    {
+      "type": "range", 
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "下边距",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "artwork",
+      "name": "艺术作品",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "作品图片"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "作品名称"
+        },
+        {
+          "type": "textarea",
+          "id": "description", 
+          "label": "作品描述"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "作品分类",
+          "info": "用于筛选功能"
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "创作年份"
+        },
+        {
+          "type": "text",
+          "id": "medium",
+          "label": "创作媒介",
+          "info": "例如：油画、水彩、丙烯等"
+        },
+        {
+          "type": "text",
+          "id": "dimensions",
+          "label": "作品尺寸",
+          "info": "例如：30 x 40 cm"
+        },
+        {
+          "type": "textarea",
+          "id": "scripture",
+          "label": "灵感经文"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_purchase_link",
+          "label": "显示购买链接"
+        },
+        {
+          "type": "text",
+          "id": "product_handle",
+          "label": "产品句柄",
+          "info": "如果启用购买链接，请填写对应产品的handle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steven 艺术画廊",
+      "blocks": [
+        {
+          "type": "artwork"
+        },
+        {
+          "type": "artwork"
+        },
+        {
+          "type": "artwork"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

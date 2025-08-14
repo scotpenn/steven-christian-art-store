@@ -1,0 +1,488 @@
+{% comment %}
+  Steven艺术家捐赠支持组件
+  支持多种捐赠金额和用途选择
+{% endcomment %}
+
+<section class="steven-donation-section section-{{ section.id }}-padding">
+  <div class="container">
+    
+    {% if section.settings.title != blank %}
+      <div class="donation-header text-center">
+        <h2 class="donation-title h1">{{ section.settings.title }}</h2>
+        {% if section.settings.subtitle != blank %}
+          <p class="donation-subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="donation-content">
+      <div class="donation-grid">
+        
+        <!-- 捐赠说明 -->
+        <div class="donation-info">
+          <div class="donation-card">
+            <h3>{{ section.settings.info_title | default: '支持艺术创作' }}</h3>
+            <div class="donation-description">
+              {{ section.settings.description }}
+            </div>
+            
+            {% if section.settings.show_impact %}
+              <div class="donation-impact">
+                <h4>您的支持将用于：</h4>
+                <ul class="impact-list">
+                  <li>✓ 艺术材料和工具</li>
+                  <li>✓ 新作品创作</li>
+                  <li>✓ 艺术教育和分享</li>
+                  <li>✓ 社区艺术项目</li>
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- 捐赠选项 -->
+        <div class="donation-options">
+          <div class="donation-card">
+            <h3>选择捐赠金额</h3>
+            
+            <form class="donation-form" action="/cart/add" method="post" enctype="multipart/form-data">
+              
+              <!-- 预设金额 -->
+              <div class="donation-amounts">
+                {% assign preset_amounts = section.settings.preset_amounts | split: ',' %}
+                {% for amount in preset_amounts %}
+                  {% assign clean_amount = amount | strip %}
+                  <label class="donation-amount-option">
+                    <input type="radio" name="donation_amount" value="{{ clean_amount }}" 
+                           {% if forloop.first %}checked{% endif %}>
+                    <span class="amount-display">${{ clean_amount }}</span>
+                  </label>
+                {% endfor %}
+                
+                <!-- 自定义金额 -->
+                <label class="donation-amount-option custom-amount">
+                  <input type="radio" name="donation_amount" value="custom">
+                  <span class="amount-display">其他金额</span>
+                  <input type="number" class="custom-amount-input" min="5" placeholder="请输入金额">
+                </label>
+              </div>
+
+              <!-- 捐赠用途 -->
+              {% if section.settings.show_purpose_options %}
+                <div class="donation-purpose">
+                  <label for="donation-purpose">捐赠用途（可选）：</label>
+                  <select name="properties[Purpose]" id="donation-purpose">
+                    <option value="">一般支持</option>
+                    <option value="art-supplies">艺术材料</option>
+                    <option value="new-project">新作品创作</option>
+                    <option value="community">社区项目</option>
+                    <option value="education">艺术教育</option>
+                  </select>
+                </div>
+              {% endif %}
+
+              <!-- 留言 -->
+              {% if section.settings.show_message_option %}
+                <div class="donation-message">
+                  <label for="donation-message">留言给Steven（可选）：</label>
+                  <textarea name="properties[Message]" id="donation-message" 
+                            placeholder="您的鼓励和祝福对Steven来说意义重大..." rows="3"></textarea>
+                </div>
+              {% endif %}
+
+              <!-- 隐藏的产品信息 -->
+              <input type="hidden" name="id" value="{{ section.settings.donation_product_variant_id }}">
+              <input type="hidden" name="properties[Type]" value="Donation">
+              
+              <button type="submit" class="btn btn--primary donation-submit">
+                {{ section.settings.button_text | default: '立即支持' }}
+                <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 感谢信息 -->
+    {% if section.settings.thank_you_message != blank %}
+      <div class="donation-thanks">
+        <div class="thanks-content">
+          {{ section.settings.thank_you_message }}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+.steven-donation-section {
+  padding: 60px 0;
+  background: rgb(var(--color-steven-cream));
+}
+
+.donation-header {
+  margin-bottom: 40px;
+}
+
+.donation-title {
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: 16px;
+}
+
+.donation-subtitle {
+  color: rgb(var(--color-steven-charcoal), 0.8);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.donation-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba(var(--color-steven-gold), 0.2);
+}
+
+.donation-card h3 {
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.donation-description {
+  color: rgb(var(--color-steven-charcoal), 0.8);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.donation-impact h4 {
+  color: rgb(var(--color-steven-charcoal));
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.impact-list {
+  list-style: none;
+  padding: 0;
+}
+
+.impact-list li {
+  color: rgb(var(--color-steven-charcoal), 0.8);
+  margin-bottom: 8px;
+  padding-left: 0;
+}
+
+.donation-amounts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.donation-amount-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.donation-amount-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.amount-display {
+  display: block;
+  padding: 12px 16px;
+  text-align: center;
+  border: 2px solid rgba(var(--color-steven-gold), 0.3);
+  border-radius: 8px;
+  color: rgb(var(--color-steven-charcoal));
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.donation-amount-option input:checked + .amount-display {
+  border-color: rgb(var(--color-steven-gold));
+  background: rgba(var(--color-steven-gold), 0.1);
+  color: rgb(var(--color-steven-charcoal));
+}
+
+.custom-amount {
+  grid-column: 1 / -1;
+}
+
+.custom-amount-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(var(--color-steven-gold), 0.3);
+  border-radius: 4px;
+  display: none;
+}
+
+.custom-amount input[type="radio"]:checked ~ .custom-amount-input {
+  display: block;
+}
+
+.donation-purpose,
+.donation-message {
+  margin-bottom: 20px;
+}
+
+.donation-purpose label,
+.donation-message label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgb(var(--color-steven-charcoal));
+  font-weight: 500;
+}
+
+.donation-purpose select,
+.donation-message textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--color-steven-gold), 0.3);
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.donation-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgb(var(--color-steven-gold));
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.donation-submit:hover {
+  background: rgb(var(--color-steven-charcoal));
+  transform: translateY(-1px);
+}
+
+.donation-thanks {
+  margin-top: 40px;
+  text-align: center;
+  padding: 24px;
+  background: rgba(var(--color-steven-gold), 0.1);
+  border-radius: 8px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.thanks-content {
+  color: rgb(var(--color-steven-charcoal));
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .donation-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .donation-amounts {
+    grid-template-columns: 1fr;
+  }
+  
+  .donation-card {
+    padding: 20px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.querySelector('.donation-form');
+  const amountInputs = form.querySelectorAll('input[name="donation_amount"]');
+  const customInput = form.querySelector('.custom-amount-input');
+  const productVariantInput = form.querySelector('input[name="id"]');
+  
+  // 处理捐赠金额选择
+  amountInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      if (this.value === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+        updateVariantId(this.value);
+      }
+    });
+  });
+  
+  // 处理自定义金额输入
+  if (customInput) {
+    customInput.addEventListener('input', function() {
+      if (this.value) {
+        updateVariantId(this.value);
+      }
+    });
+  }
+  
+  function updateVariantId(amount) {
+    // 这里需要根据实际的产品变体ID来映射
+    // 暂时使用默认的变体ID
+    const defaultVariantId = '{{ section.settings.donation_product_variant_id }}';
+    productVariantInput.value = defaultVariantId;
+    
+    // 添加金额到产品属性
+    let amountInput = form.querySelector('input[name="properties[Amount]"]');
+    if (!amountInput) {
+      amountInput = document.createElement('input');
+      amountInput.type = 'hidden';
+      amountInput.name = 'properties[Amount]';
+      form.appendChild(amountInput);
+    }
+    amountInput.value = '$' + amount;
+  }
+  
+  // 表单提交处理
+  form.addEventListener('submit', function(e) {
+    const selectedAmount = form.querySelector('input[name="donation_amount"]:checked');
+    let finalAmount;
+    
+    if (selectedAmount.value === 'custom') {
+      finalAmount = customInput.value;
+      if (!finalAmount || finalAmount < 5) {
+        e.preventDefault();
+        alert('请输入至少$5的捐赠金额');
+        return;
+      }
+    } else {
+      finalAmount = selectedAmount.value;
+    }
+    
+    updateVariantId(finalAmount);
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Steven捐赠支持",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "支持Steven的艺术创作"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "您的每一份支持都是对基督教艺术的珍贵投资"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "捐赠说明",
+      "default": "<p>作为一名独立的基督教艺术家，Steven致力于创作具有属灵深度的艺术作品。您的支持将直接帮助他继续这一神圣的创作使命，让更多人通过艺术感受神的美好。</p>"
+    },
+    {
+      "type": "text",
+      "id": "info_title",
+      "label": "信息标题",
+      "default": "支持艺术创作"
+    },
+    {
+      "type": "text",
+      "id": "preset_amounts",
+      "label": "预设捐赠金额",
+      "default": "10, 25, 50, 100",
+      "info": "用逗号分隔不同金额"
+    },
+    {
+      "type": "text",
+      "id": "donation_product_variant_id",
+      "label": "捐赠产品变体ID",
+      "info": "需要在Shopify中创建一个数字产品作为捐赠产品"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_impact",
+      "label": "显示支持用途",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purpose_options",
+      "label": "显示用途选择",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_message_option",
+      "label": "显示留言选项",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "立即支持"
+    },
+    {
+      "type": "richtext",
+      "id": "thank_you_message",
+      "label": "感谢信息",
+      "default": "<p>感谢您对基督教艺术的支持！每一份爱心都将化作画布上的色彩，传递神的荣耀与美好。</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "顶部间距",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px", 
+      "label": "底部间距",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steven捐赠支持"
+    }
+  ]
+}
+{% endschema %}
